@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Investigation Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <span class="brand-icon">FM</span>
+        <span>File Metadata Investigator</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+</header>
+
+<main class="dashboard">
+
+    <span class="eyebrow">FORENSIC WORKSPACE</span>
+
+    <h1>Investigation Dashboard</h1>
+
+    <p class="subtitle">
+        Manage and analyse digital evidence
+        through one investigation workspace.
+    </p>
+    <div style="margin-top: 25px;">
+    <a href="/upload" class="btn-primary">
+        Upload Evidence for Investigation
+    </a>
+</div>
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Files Analysed</span>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Suspicious Findings</span>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Investigations</span>
+            <h2>0</h2>
+        </div>
+
+    </div>
+
+    <section class="empty-state">
+
+        <div class="empty-icon">+</div>
+
+        <h2>No Investigations Yet</h2>
+
+        <p>
+            Your investigation workspace is ready.
+            File upload and forensic analysis
+            functionality will be added next.
+        </p>
+
+        <a href="/" class="btn-secondary">
+            Return to Homepage
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    File Metadata Investigator |
+    Digital Forensics Project
+</footer>
+
+</body>
+</html>

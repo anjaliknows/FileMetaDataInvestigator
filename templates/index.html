@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>File Metadata Investigator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <span class="brand-icon">FM</span>
+        <span>File Metadata Investigator</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/upload">Upload Evidence</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                DIGITAL FORENSICS WORKSPACE
+            </span>
+
+            <h1>
+                Investigate the details
+                hidden inside your files.
+            </h1>
+
+            <p>
+                Extract file metadata, examine digital
+                evidence, verify file integrity and
+                identify suspicious characteristics
+                through a unified investigation platform.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="/dashboard" class="btn-primary">
+                    Open Dashboard
+                </a>
+
+                <a href="#capabilities" class="btn-secondary">
+                    Explore Capabilities
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="workflow-card">
+
+            <span class="eyebrow">INVESTIGATION WORKFLOW</span>
+
+            <div class="workflow-step">
+                <span>01</span>
+                <div>
+                    <h3>File Identification</h3>
+                    <p>Examine file properties and formats.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <span>02</span>
+                <div>
+                    <h3>Metadata Extraction</h3>
+                    <p>Retrieve embedded file information.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <span>03</span>
+                <div>
+                    <h3>Integrity Verification</h3>
+                    <p>Generate cryptographic hashes.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <span>04</span>
+                <div>
+                    <h3>Forensic Reporting</h3>
+                    <p>Present investigation findings.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="capabilities" id="capabilities">
+
+        <span class="eyebrow">PROJECT MODULES</span>
+
+        <h2>Investigation Capabilities</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Metadata Analysis</h3>
+                <p>
+                    Extract EXIF, document properties
+                    and file metadata.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>File Integrity</h3>
+                <p>
+                    Generate MD5 and SHA-256 hashes
+                    to verify file integrity.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Timestamp Analysis</h3>
+                <p>
+                    Examine file timestamps and
+                    identify inconsistencies.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Suspicious Detection</h3>
+                <p>
+                    Identify unusual file characteristics
+                    for further investigation.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    File Metadata Investigator |
+    Digital Forensics Project
+</footer>
+
+</body>
+</html>

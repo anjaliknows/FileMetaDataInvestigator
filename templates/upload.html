@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Evidence | File Metadata Investigator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <span class="brand-icon">FM</span>
+        <span>File Metadata Investigator</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/upload">Upload Evidence</a>
+    </nav>
+
+</header>
+
+<main class="dashboard">
+
+    <span class="eyebrow">DIGITAL EVIDENCE ACQUISITION</span>
+
+    <h1>Upload a File for Investigation</h1>
+
+    <p class="subtitle">
+        Submit a file to examine its format, file signature,
+        MIME type and extension consistency.
+    </p>
+
+    <section class="upload-container">
+
+        <div class="upload-heading">
+            <h2>Select Evidence File</h2>
+
+            <p>
+                Select a file from your computer.
+                The application will store a separate copy
+                for examination.
+            </p>
+        </div>
+
+        {% if error %}
+        <div class="alert-error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/upload"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="file-input-area">
+
+                <div class="upload-symbol">↑</div>
+
+                <h3>Choose a file to investigate</h3>
+
+                <p>
+                    Supported formats will be identified
+                    automatically where possible.
+                </p>
+
+                <input type="file"
+                       name="file"
+                       id="evidenceFile"
+                       required>
+
+            </div>
+
+            <div id="selectedFile"></div>
+
+            <div class="upload-note">
+
+                <strong>Important:</strong>
+
+                <p>
+                    Maximum upload size: 16 MB.
+                    Files are examined as data and are not
+                    executed by the application.
+                </p>
+
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Start Identification
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    File Metadata Investigator |
+    Digital Forensics Project
+</footer>
+
+<script>
+    const fileInput = document.getElementById("evidenceFile");
+    const selectedFile = document.getElementById("selectedFile");
+
+    fileInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+
+            const file = this.files[0];
+
+            selectedFile.textContent =
+                "Selected: " + file.name +
+                " (" + (file.size / 1024).toFixed(2) + " KB)";
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

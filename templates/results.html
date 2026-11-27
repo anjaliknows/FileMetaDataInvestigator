@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Identification Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <span class="brand-icon">FM</span>
+        <span>File Metadata Investigator</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/upload">Upload Evidence</a>
+    </nav>
+
+</header>
+
+<main class="dashboard">
+
+    <span class="eyebrow">FORENSIC ANALYSIS</span>
+
+    <h1>File Identification Results</h1>
+
+    <p class="subtitle">
+        The uploaded file has been examined.
+        Review the identification details below.
+    </p>
+
+    <section class="results-container">
+
+        <h2>File Information</h2>
+
+        <table class="result-table">
+
+            <tr>
+                <th>Filename</th>
+                <td>{{ result.filename }}</td>
+            </tr>
+
+            <tr>
+                <th>File Extension</th>
+                <td>{{ result.file_extension }}</td>
+            </tr>
+
+            <tr>
+                <th>File Size</th>
+                <td>
+                    {{ result.file_size }} bytes
+                    ({{ result.file_size_kb }} KB)
+                </td>
+            </tr>
+
+            <tr>
+                <th>Expected MIME Type</th>
+                <td>{{ result.claimed_mime }}</td>
+            </tr>
+
+            <tr>
+                <th>Identified Format</th>
+                <td>{{ result.actual_format }}</td>
+            </tr>
+
+            <tr>
+                <th>Actual MIME Type</th>
+                <td>{{ result.actual_mime }}</td>
+            </tr>
+
+            <tr>
+                <th>Detection Method</th>
+                <td>{{ result.detection_method }}</td>
+            </tr>
+
+            <tr>
+                <th>Stored Evidence Copy</th>
+                <td>{{ result.stored_filename }}</td>
+            </tr>
+
+        </table>
+
+        <div class="identification-status">
+
+            <h2>Identification Assessment</h2>
+
+            {% if result.extension_matches == true %}
+
+                <div class="status-success">
+                    Extension matches the identified format.
+                </div>
+
+            {% elif result.extension_matches == false %}
+
+                <div class="status-danger">
+                    Extension mismatch detected.
+                    The file content does not match
+                    the supplied filename extension.
+                </div>
+
+            {% else %}
+
+                <div class="status-warning">
+                    {{ result.status }}
+                </div>
+
+            {% endif %}
+
+            <p class="status-description">
+                This is an automated identification finding.
+                It does not independently establish whether
+                the file is malicious or manipulated.
+            </p>
+
+        </div>
+
+{% if result.image_metadata %}
+
+    {% set image_meta = result.image_metadata %}
+
+    <div class="metadata-section">
+
+        <h2>Image Metadata Analysis</h2>
+
+        {% if image_meta.readable %}
+
+            <h3>Image Properties</h3>
+
+            <table class="result-table">
+
+                {% for key, value in image_meta.image_properties.items() %}
+
+                    <tr>
+                        <th>{{ key }}</th>
+                        <td>{{ value }}</td>
+                    </tr>
+
+                {% endfor %}
+
+            </table>
+
+            <h3>EXIF Metadata</h3>
+
+            {% if image_meta.exif_metadata %}
+
+                <table class="result-table">
+
+                    {% for key, value in image_meta.exif_metadata.items() %}
+
+                        <tr>
+                            <th>{{ key }}</th>
+                            <td>{{ value }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            {% else %}
+
+                <p class="metadata-empty">
+                    No selected EXIF metadata was found.
+                </p>
+
+            {% endif %}
+
+            <h3>GPS Information</h3>
+
+            {% if image_meta.gps_metadata %}
+
+                <table class="result-table">
+
+                    {% for key, value in image_meta.gps_metadata.items() %}
+
+                        <tr>
+                            <th>{{ key }}</th>
+                            <td>{{ value }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            {% else %}
+
+                <p class="metadata-empty">
+                    No GPS information is available.
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="metadata-empty">
+                Image metadata could not be extracted.
+            </p>
+
+        {% endif %}
+
+        {% if image_meta.warnings %}
+
+            <div class="upload-note">
+
+                <h3>Extraction Notes</h3>
+
+                {% for warning in image_meta.warnings %}
+
+                    <p>{{ warning }}</p>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+
+{% if result.pdf_metadata %}
+
+    {% set pdf_meta = result.pdf_metadata %}
+
+    <div class="metadata-section">
+
+        <h2>PDF Metadata Analysis</h2>
+
+        {% if pdf_meta.readable %}
+
+            <h3>PDF Document Properties</h3>
+
+            <table class="result-table">
+
+                <tr>
+                    <th>PDF Version</th>
+                    <td>{{ pdf_meta.pdf_version or "Not available" }}</td>
+                </tr>
+
+                <tr>
+                    <th>Page Count</th>
+                    <td>{{ pdf_meta.page_count if pdf_meta.page_count is not none else "Not available" }}</td>
+                </tr>
+
+                <tr>
+                    <th>Encrypted</th>
+                    <td>{{ "Yes" if pdf_meta.is_encrypted else "No" }}</td>
+                </tr>
+
+            </table>
+
+            <h3>Document Metadata</h3>
+
+            {% if pdf_meta.pdf_metadata %}
+
+                <table class="result-table">
+
+                    {% for key, value in pdf_meta.pdf_metadata.items() %}
+
+                        <tr>
+                            <th>{{ key }}</th>
+                            <td>{{ value }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            {% else %}
+
+                <p class="metadata-empty">
+                    No standard PDF metadata fields were found.
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="metadata-empty">
+                PDF metadata could not be extracted.
+            </p>
+
+        {% endif %}
+
+        {% if pdf_meta.warnings %}
+
+            <div class="upload-note">
+
+                <h3>Extraction Notes</h3>
+
+                {% for warning in pdf_meta.warnings %}
+
+                    <p>{{ warning }}</p>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+
+    </section>
+
+    <div class="results-actions">
+
+        <a href="/upload" class="btn-primary">
+            Investigate Another File
+        </a>
+
+        <a href="/dashboard" class="btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    File Metadata Investigator |
+    Digital Forensics Project
+</footer>
+
+</body>
+</html>
