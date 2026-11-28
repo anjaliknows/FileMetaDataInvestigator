@@ -8,6 +8,8 @@ from werkzeug.utils import secure_filename
 from modules.file_identification import identify_file
 from modules.image_metadata import extract_image_metadata
 from modules.pdf_metadata import extract_pdf_metadata
+from modules.docx_metadata import extract_docx_metadata
+from modules.xlsx_metadata import extract_xlsx_metadata
 
 
 # ==========================================================
@@ -60,7 +62,7 @@ def dashboard():
 @app.route("/upload", methods=["GET", "POST"])
 def upload():
 
-    # Display upload page when user visits /upload
+    # Display upload page
     if request.method == "GET":
 
         return render_template("upload.html")
@@ -76,12 +78,12 @@ def upload():
             error="Please select a file before submitting."
         ), 400
 
-    # Sanitize original filename
+    # Secure original filename
     original_filename = secure_filename(
         uploaded_file.filename
     ) or "unnamed_file"
 
-    # Generate a unique storage filename
+    # Generate unique storage filename
     unique_filename = uuid.uuid4().hex + ".evidence"
 
     storage_path = os.path.join(
@@ -89,7 +91,7 @@ def upload():
         unique_filename
     )
 
-    # Save a separate copy of the uploaded file
+    # Save uploaded evidence copy
     uploaded_file.save(storage_path)
 
     # ------------------------------------------------------
@@ -101,9 +103,11 @@ def upload():
         original_filename
     )
 
-    # Initialize metadata results
+    # Initialize all metadata results
     result["image_metadata"] = None
     result["pdf_metadata"] = None
+    result["docx_metadata"] = None
+    result["xlsx_metadata"] = None
 
     # ------------------------------------------------------
     # STEP 7: IMAGE METADATA EXTRACTION
@@ -126,13 +130,33 @@ def upload():
         )
 
     # ------------------------------------------------------
-    # STEP 9: STORE EVIDENCE REFERENCE
+    # STEP 9: WORD DOCUMENT METADATA EXTRACTION
+    # ------------------------------------------------------
+
+    if result["actual_format"] == "DOCX document":
+
+        result["docx_metadata"] = extract_docx_metadata(
+            storage_path
+        )
+
+    # ------------------------------------------------------
+    # STEP 10: EXCEL WORKBOOK METADATA EXTRACTION
+    # ------------------------------------------------------
+
+    if result["actual_format"] == "XLSX spreadsheet":
+
+        result["xlsx_metadata"] = extract_xlsx_metadata(
+            storage_path
+        )
+
+    # ------------------------------------------------------
+    # STEP 11: STORE EVIDENCE REFERENCE
     # ------------------------------------------------------
 
     result["stored_filename"] = unique_filename
 
     # ------------------------------------------------------
-    # STEP 10: DISPLAY INVESTIGATION RESULTS
+    # STEP 12: DISPLAY INVESTIGATION RESULTS
     # ------------------------------------------------------
 
     return render_template(
@@ -142,7 +166,7 @@ def upload():
 
 
 # ==========================================================
-# STEP 11: HANDLE FILE SIZE ERRORS
+# STEP 13: HANDLE FILE SIZE ERRORS
 # ==========================================================
 
 @app.errorhandler(413)
@@ -155,7 +179,7 @@ def file_too_large(error):
 
 
 # ==========================================================
-# STEP 12: RUN FLASK APPLICATION
+# STEP 14: RUN FLASK APPLICATION
 # ==========================================================
 
 if __name__ == "__main__":

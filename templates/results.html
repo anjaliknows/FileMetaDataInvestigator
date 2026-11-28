@@ -44,6 +44,10 @@
 
     <section class="results-container">
 
+        <!-- ==========================================
+             SECTION 1: FILE INFORMATION
+        =========================================== -->
+
         <h2>File Information</h2>
 
         <table class="result-table">
@@ -93,6 +97,11 @@
 
         </table>
 
+
+        <!-- ==========================================
+             SECTION 2: IDENTIFICATION ASSESSMENT
+        =========================================== -->
+
         <div class="identification-status">
 
             <h2>Identification Assessment</h2>
@@ -127,196 +136,411 @@
 
         </div>
 
-{% if result.image_metadata %}
 
-    {% set image_meta = result.image_metadata %}
+        <!-- ==========================================
+             SECTION 3: IMAGE METADATA ANALYSIS
+        =========================================== -->
 
-    <div class="metadata-section">
+        {% if result.image_metadata %}
 
-        <h2>Image Metadata Analysis</h2>
+            {% set image_meta = result.image_metadata %}
 
-        {% if image_meta.readable %}
+            <div class="metadata-section">
 
-            <h3>Image Properties</h3>
+                <h2>Image Metadata Analysis</h2>
 
-            <table class="result-table">
+                {% if image_meta.readable %}
 
-                {% for key, value in image_meta.image_properties.items() %}
+                    <h3>Image Properties</h3>
 
-                    <tr>
-                        <th>{{ key }}</th>
-                        <td>{{ value }}</td>
-                    </tr>
+                    <table class="result-table">
 
-                {% endfor %}
+                        {% for key, value in image_meta.image_properties.items() %}
 
-            </table>
+                            <tr>
+                                <th>{{ key }}</th>
+                                <td>{{ value }}</td>
+                            </tr>
 
-            <h3>EXIF Metadata</h3>
+                        {% endfor %}
 
-            {% if image_meta.exif_metadata %}
+                    </table>
 
-                <table class="result-table">
+                    <h3>EXIF Metadata</h3>
 
-                    {% for key, value in image_meta.exif_metadata.items() %}
+                    {% if image_meta.exif_metadata %}
 
-                        <tr>
-                            <th>{{ key }}</th>
-                            <td>{{ value }}</td>
-                        </tr>
+                        <table class="result-table">
 
-                    {% endfor %}
+                            {% for key, value in image_meta.exif_metadata.items() %}
 
-                </table>
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
 
-            {% else %}
+                            {% endfor %}
 
-                <p class="metadata-empty">
-                    No selected EXIF metadata was found.
-                </p>
+                        </table>
 
-            {% endif %}
+                    {% else %}
 
-            <h3>GPS Information</h3>
+                        <p class="metadata-empty">
+                            No selected EXIF metadata was found.
+                        </p>
 
-            {% if image_meta.gps_metadata %}
+                    {% endif %}
 
-                <table class="result-table">
+                    <h3>GPS Information</h3>
 
-                    {% for key, value in image_meta.gps_metadata.items() %}
+                    {% if image_meta.gps_metadata %}
 
-                        <tr>
-                            <th>{{ key }}</th>
-                            <td>{{ value }}</td>
-                        </tr>
+                        <table class="result-table">
 
-                    {% endfor %}
+                            {% for key, value in image_meta.gps_metadata.items() %}
 
-                </table>
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
 
-            {% else %}
+                            {% endfor %}
 
-                <p class="metadata-empty">
-                    No GPS information is available.
-                </p>
+                        </table>
 
-            {% endif %}
+                    {% else %}
 
-        {% else %}
+                        <p class="metadata-empty">
+                            No GPS information is available.
+                        </p>
 
-            <p class="metadata-empty">
-                Image metadata could not be extracted.
-            </p>
+                    {% endif %}
 
-        {% endif %}
+                {% else %}
 
-        {% if image_meta.warnings %}
+                    <p class="metadata-empty">
+                        Image metadata could not be extracted.
+                    </p>
 
-            <div class="upload-note">
+                {% endif %}
 
-                <h3>Extraction Notes</h3>
+                {% if image_meta.warnings %}
 
-                {% for warning in image_meta.warnings %}
+                    <div class="upload-note">
 
-                    <p>{{ warning }}</p>
+                        <h3>Extraction Notes</h3>
 
-                {% endfor %}
+                        {% for warning in image_meta.warnings %}
+
+                            <p>{{ warning }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
 
             </div>
 
         {% endif %}
 
-    </div>
 
-{% endif %}
+        <!-- ==========================================
+             SECTION 4: PDF METADATA ANALYSIS
+        =========================================== -->
 
+        {% if result.pdf_metadata %}
 
-{% if result.pdf_metadata %}
+            {% set pdf_meta = result.pdf_metadata %}
 
-    {% set pdf_meta = result.pdf_metadata %}
+            <div class="metadata-section">
 
-    <div class="metadata-section">
+                <h2>PDF Metadata Analysis</h2>
 
-        <h2>PDF Metadata Analysis</h2>
+                {% if pdf_meta.readable %}
 
-        {% if pdf_meta.readable %}
+                    <h3>PDF Document Properties</h3>
 
-            <h3>PDF Document Properties</h3>
-
-            <table class="result-table">
-
-                <tr>
-                    <th>PDF Version</th>
-                    <td>{{ pdf_meta.pdf_version or "Not available" }}</td>
-                </tr>
-
-                <tr>
-                    <th>Page Count</th>
-                    <td>{{ pdf_meta.page_count if pdf_meta.page_count is not none else "Not available" }}</td>
-                </tr>
-
-                <tr>
-                    <th>Encrypted</th>
-                    <td>{{ "Yes" if pdf_meta.is_encrypted else "No" }}</td>
-                </tr>
-
-            </table>
-
-            <h3>Document Metadata</h3>
-
-            {% if pdf_meta.pdf_metadata %}
-
-                <table class="result-table">
-
-                    {% for key, value in pdf_meta.pdf_metadata.items() %}
+                    <table class="result-table">
 
                         <tr>
-                            <th>{{ key }}</th>
-                            <td>{{ value }}</td>
+                            <th>PDF Version</th>
+                            <td>
+                                {{ pdf_meta.pdf_version or "Not available" }}
+                            </td>
                         </tr>
 
-                    {% endfor %}
+                        <tr>
+                            <th>Page Count</th>
+                            <td>
+                                {{ pdf_meta.page_count
+                                   if pdf_meta.page_count is not none
+                                   else "Not available" }}
+                            </td>
+                        </tr>
 
-                </table>
+                        <tr>
+                            <th>Encrypted</th>
+                            <td>
+                                {{ "Yes" if pdf_meta.is_encrypted else "No" }}
+                            </td>
+                        </tr>
 
-            {% else %}
+                    </table>
 
-                <p class="metadata-empty">
-                    No standard PDF metadata fields were found.
-                </p>
+                    <h3>Document Metadata</h3>
 
-            {% endif %}
+                    {% if pdf_meta.pdf_metadata %}
 
-        {% else %}
+                        <table class="result-table">
 
-            <p class="metadata-empty">
-                PDF metadata could not be extracted.
-            </p>
+                            {% for key, value in pdf_meta.pdf_metadata.items() %}
 
-        {% endif %}
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
 
-        {% if pdf_meta.warnings %}
+                            {% endfor %}
 
-            <div class="upload-note">
+                        </table>
 
-                <h3>Extraction Notes</h3>
+                    {% else %}
 
-                {% for warning in pdf_meta.warnings %}
+                        <p class="metadata-empty">
+                            No standard PDF metadata fields were found.
+                        </p>
 
-                    <p>{{ warning }}</p>
+                    {% endif %}
 
-                {% endfor %}
+                {% else %}
+
+                    <p class="metadata-empty">
+                        PDF metadata could not be extracted.
+                    </p>
+
+                {% endif %}
+
+                {% if pdf_meta.warnings %}
+
+                    <div class="upload-note">
+
+                        <h3>Extraction Notes</h3>
+
+                        {% for warning in pdf_meta.warnings %}
+
+                            <p>{{ warning }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
 
             </div>
 
         {% endif %}
 
-    </div>
 
-{% endif %}
+        <!-- ==========================================
+             SECTION 5: DOCX METADATA ANALYSIS
+        =========================================== -->
+
+        {% if result.docx_metadata %}
+
+            {% set docx_meta = result.docx_metadata %}
+
+            <div class="metadata-section">
+
+                <h2>DOCX Metadata Analysis</h2>
+
+                {% if docx_meta.readable %}
+
+                    <h3>Word Document Properties</h3>
+
+                    {% if docx_meta.document_metadata %}
+
+                        <table class="result-table">
+
+                            {% for key, value in docx_meta.document_metadata.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                        <p class="metadata-empty">
+                            Word document metadata was extracted successfully.
+                        </p>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No standard Word document metadata fields were found.
+                        </p>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <p class="metadata-empty">
+                        Word document metadata could not be extracted.
+                    </p>
+
+                {% endif %}
+
+                {% if docx_meta.warnings %}
+
+                    <div class="upload-note">
+
+                        <h3>Extraction Notes</h3>
+
+                        {% for warning in docx_meta.warnings %}
+
+                            <p>{{ warning }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             SECTION 6: XLSX METADATA ANALYSIS
+        =========================================== -->
+
+        {% if result.xlsx_metadata %}
+
+            {% set xlsx_meta = result.xlsx_metadata %}
+
+            <div class="metadata-section">
+
+                <h2>XLSX Metadata Analysis</h2>
+
+                {% if xlsx_meta.readable %}
+
+                    <h3>Excel Workbook Properties</h3>
+
+                    <table class="result-table">
+
+                        <tr>
+                            <th>Number of Worksheets</th>
+                            <td>
+                                {{ xlsx_meta.sheet_count
+                                   if xlsx_meta.sheet_count is not none
+                                   else "Not available" }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Active Worksheet</th>
+                            <td>
+                                {{ xlsx_meta.active_sheet or "Not available" }}
+                            </td>
+                        </tr>
+
+                    </table>
+
+
+                    <h3>Worksheet Names</h3>
+
+                    {% if xlsx_meta.sheet_names %}
+
+                        <table class="result-table">
+
+                            {% for sheet in xlsx_meta.sheet_names %}
+
+                                <tr>
+                                    <th>Worksheet {{ loop.index }}</th>
+                                    <td>{{ sheet }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No worksheets were found.
+                        </p>
+
+                    {% endif %}
+
+
+                    <h3>Workbook Metadata</h3>
+
+                    {% if xlsx_meta.workbook_metadata %}
+
+                        <table class="result-table">
+
+                            {% for key, value in xlsx_meta.workbook_metadata.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                        <p class="metadata-empty">
+                            Excel workbook metadata was extracted successfully.
+                        </p>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No standard Excel workbook metadata fields were found.
+                        </p>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <p class="metadata-empty">
+                        Excel workbook metadata could not be extracted.
+                    </p>
+
+                {% endif %}
+
+                {% if xlsx_meta.warnings %}
+
+                    <div class="upload-note">
+
+                        <h3>Extraction Notes</h3>
+
+                        {% for warning in xlsx_meta.warnings %}
+
+                            <p>{{ warning }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
 
 
     </section>
+
+
+    <!-- ==========================================
+         SECTION 7: RESULT PAGE ACTIONS
+    =========================================== -->
 
     <div class="results-actions">
 
@@ -331,6 +555,7 @@
     </div>
 
 </main>
+
 
 <footer>
     File Metadata Investigator |
