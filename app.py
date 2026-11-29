@@ -10,6 +10,7 @@ from modules.image_metadata import extract_image_metadata
 from modules.pdf_metadata import extract_pdf_metadata
 from modules.docx_metadata import extract_docx_metadata
 from modules.xlsx_metadata import extract_xlsx_metadata
+from modules.png_metadata import extract_png_metadata
 
 
 # ==========================================================
@@ -108,6 +109,7 @@ def upload():
     result["pdf_metadata"] = None
     result["docx_metadata"] = None
     result["xlsx_metadata"] = None
+    result["png_metadata"] = None
 
     # ------------------------------------------------------
     # STEP 7: IMAGE METADATA EXTRACTION
@@ -150,13 +152,23 @@ def upload():
         )
 
     # ------------------------------------------------------
-    # STEP 11: STORE EVIDENCE REFERENCE
+    # STEP 11: PNG METADATA EXTRACTION
+    # ------------------------------------------------------
+
+    if result["actual_format"] == "PNG image":
+
+        result["png_metadata"] = extract_png_metadata(
+            storage_path
+       )
+
+    # ------------------------------------------------------
+    # STEP 12: STORE EVIDENCE REFERENCE
     # ------------------------------------------------------
 
     result["stored_filename"] = unique_filename
 
     # ------------------------------------------------------
-    # STEP 12: DISPLAY INVESTIGATION RESULTS
+    # STEP 13: DISPLAY INVESTIGATION RESULTS
     # ------------------------------------------------------
 
     return render_template(
@@ -166,7 +178,7 @@ def upload():
 
 
 # ==========================================================
-# STEP 13: HANDLE FILE SIZE ERRORS
+# STEP 14: HANDLE FILE SIZE ERRORS
 # ==========================================================
 
 @app.errorhandler(413)
@@ -179,7 +191,7 @@ def file_too_large(error):
 
 
 # ==========================================================
-# STEP 14: RUN FLASK APPLICATION
+# STEP 15: RUN FLASK APPLICATION
 # ==========================================================
 
 if __name__ == "__main__":

@@ -535,11 +535,201 @@
         {% endif %}
 
 
+        <!-- ==========================================
+             SECTION 7: PNG METADATA ANALYSIS
+        =========================================== -->
+
+        {% if result.png_metadata %}
+
+            {% set png_meta = result.png_metadata %}
+
+            <div class="metadata-section">
+
+                <h2>PNG Metadata Analysis</h2>
+
+                {% if png_meta.readable %}
+
+                    <!-- PNG IMAGE PROPERTIES -->
+
+                    <h3>PNG Image Properties</h3>
+
+                    {% if png_meta.image_properties %}
+
+                        <table class="result-table">
+
+                            {% for key, value in png_meta.image_properties.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No PNG image properties were found.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- PNG TECHNICAL PROPERTIES -->
+
+                    <h3>PNG Technical Properties</h3>
+
+                    {% if png_meta.png_properties %}
+
+                        <table class="result-table">
+
+                            {% for key, value in png_meta.png_properties.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No additional PNG technical properties were found.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- EMBEDDED PNG TEXT METADATA -->
+
+                    <h3>Embedded Text Metadata</h3>
+
+                    {% if png_meta.text_metadata %}
+
+                        <table class="result-table">
+
+                            {% for key, value in png_meta.text_metadata.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No embedded PNG text metadata was found.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- PNG EXIF METADATA -->
+
+                    <h3>EXIF Metadata</h3>
+
+                    {% if png_meta.exif_metadata %}
+
+                        <table class="result-table">
+
+                            {% for key, value in png_meta.exif_metadata.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No EXIF metadata was found.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- PNG GPS INFORMATION -->
+
+                    <h3>GPS Information</h3>
+
+                    {% if png_meta.gps_metadata %}
+
+                        <table class="result-table">
+
+                            {% for key, value in png_meta.gps_metadata.items() %}
+
+                                <tr>
+                                    <th>{{ key }}</th>
+                                    <td>{{ value }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="metadata-empty">
+                            No GPS information is available.
+                        </p>
+
+                    {% endif %}
+
+
+                    <p class="metadata-empty">
+                        PNG metadata extraction completed successfully.
+                    </p>
+
+                {% else %}
+
+                    <p class="metadata-empty">
+                        PNG metadata could not be extracted.
+                    </p>
+
+                {% endif %}
+
+
+                <!-- PNG EXTRACTION WARNINGS -->
+
+                {% if png_meta.warnings %}
+
+                    <div class="upload-note">
+
+                        <h3>Extraction Notes</h3>
+
+                        {% for warning in png_meta.warnings %}
+
+                            <p>{{ warning }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
     </section>
 
 
     <!-- ==========================================
-         SECTION 7: RESULT PAGE ACTIONS
+         SECTION 8: RESULT PAGE ACTIONS
     =========================================== -->
 
     <div class="results-actions">
