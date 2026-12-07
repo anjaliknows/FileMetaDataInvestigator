@@ -26,9 +26,11 @@
     <nav>
         <a href="/">Home</a>
         <a href="/dashboard">Dashboard</a>
+        <a href="/upload">Upload Evidence</a>
     </nav>
 
 </header>
+
 
 <main class="dashboard">
 
@@ -40,54 +42,329 @@
         Manage and analyse digital evidence
         through one investigation workspace.
     </p>
+
+
+    <!-- ==========================================
+         UPLOAD EVIDENCE BUTTON
+    =========================================== -->
+
     <div style="margin-top: 25px;">
-    <a href="/upload" class="btn-primary">
-        Upload Evidence for Investigation
-    </a>
-</div>
-    <div class="stats-grid">
 
-        <div class="stat-card">
-            <span>Total Files Analysed</span>
-            <h2>0</h2>
-        </div>
-
-        <div class="stat-card">
-            <span>Suspicious Findings</span>
-            <h2>0</h2>
-        </div>
-
-        <div class="stat-card">
-            <span>Investigations</span>
-            <h2>0</h2>
-        </div>
+        <a href="/upload" class="btn-primary">
+            + Upload Evidence for Investigation
+        </a>
 
     </div>
 
-    <section class="empty-state">
 
-        <div class="empty-icon">+</div>
+    <!-- ==========================================
+         SECTION 1: DASHBOARD STATISTICS
+    =========================================== -->
 
-        <h2>No Investigations Yet</h2>
+    <section class="stats-grid">
 
-        <p>
-            Your investigation workspace is ready.
-            File upload and forensic analysis
-            functionality will be added next.
-        </p>
+        <div class="stat-card">
 
-        <a href="/" class="btn-secondary">
-            Return to Homepage
-        </a>
+            <span>Total Files Analysed</span>
+
+            <h2>
+                {{ stats.total_files }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>Format Matches</span>
+
+            <h2>
+                {{ stats.format_matches }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>Extension Mismatches</span>
+
+            <h2>
+                {{ stats.extension_mismatches }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>Integrity Records</span>
+
+            <h2>
+                {{ stats.integrity_records }}
+            </h2>
+
+        </div>
 
     </section>
 
+
+    <!-- ==========================================
+         SECTION 2: STORAGE INFORMATION
+    =========================================== -->
+
+    <section class="metadata-section">
+
+        <h2>Evidence Storage Overview</h2>
+
+        <table class="result-table">
+
+            <tr>
+                <th>Total Evidence Storage</th>
+
+                <td>
+                    {{ stats.total_storage_bytes | filesizeformat }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Total Files Recorded</th>
+
+                <td>
+                    {{ stats.total_files }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Files with SHA-256 Records</th>
+
+                <td>
+                    {{ stats.integrity_records }}
+                </td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- ==========================================
+         SECTION 3: FILE FORMAT DISTRIBUTION
+    =========================================== -->
+
+    <section class="metadata-section">
+
+        <h2>File Format Distribution</h2>
+
+        {% if format_counts %}
+
+            <table class="result-table">
+
+                <thead>
+
+                    <tr>
+                        <th>File Format</th>
+                        <th>Number of Files</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in format_counts %}
+
+                        <tr>
+
+                            <td>
+                                {{ item.format }}
+                            </td>
+
+                            <td>
+                                {{ item.count }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        {% else %}
+
+            <p class="metadata-empty">
+                No file format information is available.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ==========================================
+         SECTION 4: RECENT INVESTIGATIONS
+    =========================================== -->
+
+    <section class="metadata-section">
+
+        <h2>Recent Investigations</h2>
+
+        <p class="subtitle">
+            The latest uploaded and analysed evidence files.
+        </p>
+
+
+        {% if recent_investigations %}
+
+            <table class="result-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Investigation ID</th>
+                        <th>Filename</th>
+                        <th>Identified Format</th>
+                        <th>File Size</th>
+                        <th>Identification Status</th>
+                        <th>Upload Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in recent_investigations %}
+
+                        <tr>
+
+                            <td>
+                                #{{ item.id }}
+                            </td>
+
+                            <td>
+                                {{ item.original_filename }}
+                            </td>
+
+                            <td>
+                                {{ item.actual_format or "Unknown" }}
+                            </td>
+
+                            <td>
+                                {{ item.file_size | filesizeformat }}
+                            </td>
+
+                            <td>
+
+                                {% if item.extension_matches == 1 %}
+
+                                    <span class="status-success">
+                                        Format Match
+                                    </span>
+
+                                {% elif item.extension_matches == 0 %}
+
+                                    <span class="status-danger">
+                                        Extension Mismatch
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-warning">
+                                        Not Determined
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ item.uploaded_at }}
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                <strong>SHA-256:</strong>
+
+                                <span class="hash-value"
+                                      style="word-break: break-all;">
+
+                                    {{ item.sha256 or "Not available" }}
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">+</div>
+
+                <h2>No Investigations Yet</h2>
+
+                <p>
+                    Your investigation workspace is ready.
+                    Upload your first evidence file to begin
+                    recording forensic investigation details.
+                </p>
+
+                <a href="/upload" class="btn-primary">
+                    Upload First Evidence File
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ==========================================
+         SECTION 5: DASHBOARD INFORMATION
+    =========================================== -->
+
+    <section class="metadata-section">
+
+        <h2>Investigation Information</h2>
+
+        <p class="status-description">
+
+            Every successfully recorded investigation includes
+            file identification information, metadata extraction
+            results and calculated cryptographic hash values.
+
+            SHA-256 is used as the primary reference for
+            subsequent file integrity verification.
+
+        </p>
+
+    </section>
+
+
 </main>
 
+
 <footer>
+
     File Metadata Investigator |
     Digital Forensics Project
+
 </footer>
+
 
 </body>
 </html>

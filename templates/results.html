@@ -97,6 +97,82 @@
 
         </table>
 
+<!-- ==========================================
+     FILE INTEGRITY ANALYSIS
+=========================================== -->
+
+{% if result.file_hashes %}
+
+    <div class="metadata-section">
+
+        <h2>File Integrity Analysis</h2>
+
+        {% if result.file_hashes.readable %}
+
+            <h3>Cryptographic Hash Values</h3>
+
+            <table class="result-table">
+
+                <tr>
+                    <th>File Size (Bytes)</th>
+                    <td>{{ result.file_hashes.file_size_bytes }}</td>
+                </tr>
+
+                <tr>
+                    <th>MD5 Hash</th>
+                    <td class="hash-value">
+                        {{ result.file_hashes.md5 }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>SHA-256 Hash</th>
+                    <td class="hash-value">
+                        {{ result.file_hashes.sha256 }}
+                    </td>
+                </tr>
+
+            </table>
+
+            <p class="metadata-empty">
+                MD5 and SHA-256 hashes were calculated
+                successfully for the stored evidence copy.
+            </p>
+
+            <p class="status-description">
+                These hash values can be retained as a reference
+                for subsequent evidence integrity verification.
+            </p>
+
+        {% else %}
+
+            <p class="metadata-empty">
+                File integrity hashes could not be calculated.
+            </p>
+
+        {% endif %}
+
+        {% if result.file_hashes.warnings %}
+
+            <div class="upload-note">
+
+                <h3>Hash Calculation Notes</h3>
+
+                {% for warning in result.file_hashes.warnings %}
+
+                    <p>{{ warning }}</p>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+
 
         <!-- ==========================================
              SECTION 2: IDENTIFICATION ASSESSMENT
